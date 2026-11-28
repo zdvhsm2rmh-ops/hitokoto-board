@@ -1,0 +1,13 @@
+extends layout
+block content
+  h2.h5 新規登録
+  form(method='post', action='/register')
+    input(type='hidden', name='_csrf', value=csrfToken)
+    .mb-3
+      label.form-label(for='username') ユーザー名(英数字と_、3〜20文字)
+      input#username.form-control(name='username', required)
+    .mb-3
+      label.form-label(for='password') パスワード(8文字以上)
+      input#password.form-control(type='password', name='password', required, minlength=8)
+    button.btn.btn-primary(type='submit') 登録
+    a.ms-3(href='/login') ログインはこちら
